@@ -5,5 +5,18 @@
   "opendrive": "1.4",
   "sha256": "af763016da63ab2f072e8a6d340bd0136b77c34eb9d6ea7b62db728e07430b5b",
   "source": "https://github.com/esmini/esmini/raw/refs/tags/v2.59.0/resources/xodr/straight_500m.xodr",
-  "release": "https://github.com/esmini/esmini/releases/tag/v2.59.0"
+  "release": "https://github.com/esmini/esmini/releases/tag/v2.59.0",
+  "upstream_repository_license": "MPL-2.0",
+  "assets": {
+    "Windows": {
+      "archive": "esmini-bin_Windows.zip",
+      "sha256": "65af42c0cc14bb64c46316bbec687c1c667f05e6f2edb7a2d031f64d8a8f9b60",
+      "library": "esmini/bin/esminiRMLib.dll"
+    },
+    "Linux": {
+      "archive": "esmini-bin_Linux.zip",
+      "sha256": "0550bc249ed6ec515c8ed28774b6e053a10ec1554090c7d1d2959ab793435e09",
+      "library": "esmini/bin/libesminiRMLib.so"
+    }
+  }
 }
