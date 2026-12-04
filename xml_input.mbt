@@ -3,6 +3,7 @@ priv struct XmlNode {
   element : @xml.XmlElement
   position : @xml.SourcePosition
   children : Array[XmlNode]
+  mut text_at : @xml.SourcePosition?
 }
 
 ///|
@@ -20,6 +21,57 @@ fn XmlNode::problem(
 }
 
 ///|
+// Inspect markup before constructing the XML reader, which can process the
+// DTD internally before emitting an event. Skip opaque XML content.
+fn reject_doctype(source : String) -> Unit raise RoadError {
+  if !source.contains("<!DOCTYPE") {
+    return
+  }
+  let mut cursor = 0
+  while source[cursor:].find("<") is Some(offset) {
+    let start = cursor + offset
+    let markup = source[start:]
+    if markup.has_prefix("<!DOCTYPE") {
+      let mut line = 1
+      let mut column = 1
+      let mut after_cr = false
+      for ch in source[:start] {
+        if ch == '\r' || ch == '\n' {
+          if ch == '\r' || !after_cr {
+            line += 1
+          }
+          column = 1
+        } else {
+          column += 1
+        }
+        after_cr = ch == '\r'
+      }
+      raise diagnostic(
+        UnsupportedFeature,
+        "DOCTYPE is disabled",
+        line~,
+        column~,
+      )
+    }
+    let (opener, closer) = if markup.has_prefix("<!--") {
+      (4, "-->")
+    } else if markup.has_prefix("<![CDATA[") {
+      (9, "]]>")
+    } else if markup.has_prefix("<?") {
+      (2, "?>")
+    } else {
+      cursor = start + 1
+      continue
+    }
+    let content = start + opener
+    match source[content:].find(closer) {
+      Some(end) => cursor = content + end + closer.length()
+      None => return // The XML reader reports an unterminated opaque section.
+    }
+  }
+}
+
+///|
 fn xml_document(data : Bytes, limits : Limits) -> XmlNode raise RoadError {
   if limits.max_bytes <= 0 ||
     limits.max_nodes <= 0 ||
@@ -34,16 +86,7 @@ fn xml_document(data : Bytes, limits : Limits) -> XmlNode raise RoadError {
   let source = @utf8.decode(data[:]) catch {
     _ => raise diagnostic(XmlSyntax, "input is not valid UTF-8")
   }
-  // Reject the marker before the XML reader can process any declarations.
-  // The same marker is reserved inside comments and CDATA in this subset.
-  if source.contains("<!DOCTYPE") {
-    raise diagnostic(
-      UnsupportedFeature,
-      "DOCTYPE is disabled",
-      line=1,
-      column=1,
-    )
-  }
+  reject_doctype(source)
   let reader = @xml.Reader::from_string(source)
   let stack : Array[XmlNode] = []
   let mut root = None
@@ -61,7 +104,7 @@ fn xml_document(data : Bytes, limits : Limits) -> XmlNode raise RoadError {
     let position = event.span.start
     match event.kind {
       Start(element) | Empty(element) => {
-        let node = { element, position, children: [], }
+        let node = { element, position, children: [], text_at: None, }
         nodes += 1
         if nodes > limits.max_nodes || stack.length() >= limits.max_depth {
           raise node.problem(LimitExceeded, "XML node or depth limit exceeded")
@@ -101,7 +144,7 @@ fn xml_document(data : Bytes, limits : Limits) -> XmlNode raise RoadError {
             column=position.column,
           )
         }
-      Text(text) | CData(text) | Comment(text) | PI(data=text, ..) =>
+      Text(text) | CData(text) | Comment(text) | PI(data=text, ..) => {
         if text.length() > limits.max_string {
           raise diagnostic(
             LimitExceeded,
@@ -110,6 +153,15 @@ fn xml_document(data : Bytes, limits : Limits) -> XmlNode raise RoadError {
             column=position.column,
           )
         }
+        if (event.kind is Text(_) || event.kind is CData(_)) &&
+          text.trim(chars=" \t\r\n").length() != 0 &&
+          !stack.is_empty() {
+          let current = stack[stack.length() - 1]
+          if current.text_at is None {
+            current.text_at = Some(position)
+          }
+        }
+      }
       DocType(_) =>
         raise diagnostic(
           UnsupportedFeature,
@@ -189,6 +241,14 @@ fn XmlNode::integer(self : XmlNode, name : String) -> Int32 raise RoadError {
 
 ///|
 fn XmlNode::allow(self : XmlNode, tags : Array[String]) -> Unit raise RoadError {
+  if self.text_at is Some(position) {
+    raise diagnostic(
+      XmlSyntax,
+      "unexpected text in <\{self.element.name}>",
+      line=position.line,
+      column=position.column,
+    )
+  }
   if self.element.get("xmlns") is Some(ns) && ns != "" {
     raise self.problem(
       UnsupportedFeature,

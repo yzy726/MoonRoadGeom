@@ -331,3 +331,39 @@ test "malformed UTF-8" {
   let result = Ok(@moonroadgeom.parse_map(b"\xFF")) catch { e => Err(e) }
   assert_true(result is Err(Failure({ code: XmlSyntax, .. })))
 }
+
+///|
+test "no unexpected character content in a geometry element" {
+  let source = model_xml.replace(
+    old="<line/>",
+    new="<line>invalid geometry</line>",
+  )
+  model_error(source, XmlSyntax)
+}
+
+///|
+test "DOCTYPE text inside a comment is harmless" {
+  let source = "<!-- <!DOCTYPE example> -->" + model_xml
+  assert_eq(@moonroadgeom.parse_map(@utf8.encode(source[:])).road_ids(), ["a"])
+}
+
+///|
+test "DOCTYPE text inside processing instructions is harmless" {
+  let source = "<?example <!DOCTYPE example>?>" + model_xml
+  assert_eq(@moonroadgeom.parse_map(@utf8.encode(source[:])).road_ids(), ["a"])
+}
+
+///|
+test "DOCTYPE is rejected after a harmless comment at its source line" {
+  let source = "<!-- metadata -->\n<!DOCTYPE OpenDRIVE SYSTEM \"file:///never-read\">\n" +
+    model_xml
+  let result = Ok(@moonroadgeom.parse_map(@utf8.encode(source[:]))) catch {
+    e => Err(e)
+  }
+  assert_true(
+    result
+    is Err(
+      Failure({ code: UnsupportedFeature, line: Some(2), column: Some(1), .. })
+    ),
+  )
+}
