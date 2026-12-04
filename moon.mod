@@ -4,6 +4,8 @@ version = "0.1.0"
 
 readme = "README.mbt.md"
 
+repository = "https://github.com/yzy726/MoonRoadGeom"
+
 license = "Apache-2.0"
 
 description = "Planar OpenDRIVE lane geometry and native SVG/JSON CLI"
