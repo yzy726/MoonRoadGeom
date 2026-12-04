@@ -14,7 +14,7 @@ MODULE = "Ag108/moonroadgeom"
 VERSION = "0.1.0"
 TARGETS = ("native", "js")
 PACKAGE = ROOT / "_build/publish" / f"{MODULE.replace('/', '-')}-{VERSION}.zip"
-PUBLIC_MARKDOWN = {"README.md", "docs/SUPPORT.md", "docs/GEOMETRY.md"}
+PUBLIC_MARKDOWN = {"README.md", "README.mbt.md", "docs/SUPPORT.md", "docs/GEOMETRY.md"}
 TEST_SOURCE = r'''
 ///|
 test "consumer: query map-local center and outer edge" {
@@ -42,7 +42,11 @@ def unpack_release(source):
     subprocess.run(["moon", "package"], cwd=ROOT, check=True)
     with ZipFile(PACKAGE) as archive:
         files = set(archive.namelist())
-        assert {"README.md", "LICENSE", "moon.mod", "moon.pkg", "pkg.generated.mbti"} <= files
+        required = {
+            "README.md", "README.mbt.md", "LICENSE",
+            "moon.mod", "moon.pkg", "pkg.generated.mbti",
+        }
+        assert required <= files
         assert {name for name in files if name.endswith(".md")} <= PUBLIC_MARKDOWN
         assert not any(name.startswith((".agents/", ".codex/", ".artifacts/", ".agent-workplace/"))
                        for name in files)
