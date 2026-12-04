@@ -1,0 +1,66 @@
+name: MoonRoadGeom CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [native, js]
+    name: Core (${{ matrix.target }})
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        if: matrix.target == 'js'
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/setup-moonbit
+      - run: moon fmt --check
+      - run: moon check --target ${{ matrix.target }} --deny-warn --warn-list +73
+      - run: moon test --target ${{ matrix.target }} --deny-warn
+      - run: python scripts/consumer.py --target ${{ matrix.target }}
+      - name: Build and exercise end-to-end CLI
+        if: matrix.target == 'native'
+        run: |
+          python scripts/cli_smoke.py
+          python scripts/examples.py
+          moon info --target native
+          git diff --exit-code -- pkg.generated.mbti cmd/moonroadgeom/pkg.generated.mbti
+
+  external:
+    name: External coordinates and plot error
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/setup-moonbit
+      - name: Compare pinned esmini build and measure SVG
+        run: |
+          python scripts/esmini_compare.py --download
+          python scripts/plot_error.py
+          python scripts/consumer.py --target native --esmini .artifacts/straight_500m.xodr
+          moon version --all > .artifacts/toolchain.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geometry-comparison
+          include-hidden-files: true
+          path: |
+            .artifacts/esmini-comparison.json
+            .artifacts/plot-error.json
+            .artifacts/straight_500m.svg
+            .artifacts/toolchain.txt
