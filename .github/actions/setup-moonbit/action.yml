@@ -17,3 +17,6 @@ runs:
         set -euo pipefail
         moon version --all
         moonc -v | grep -F 'v0.10.20+65efd5b93'
+    - name: Refresh Mooncakes registry
+      shell: bash
+      run: moon update
