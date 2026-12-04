@@ -126,7 +126,7 @@ priv struct Cubic {
 
 ///|
 fn Cubic::at(self : Cubic, u : Double) -> Double {
-  ((self.d * u + self.c) * u + self.b) * u + self.a
+  self.a + self.b * u + self.c * u * u + self.d * u * u * u
 }
 
 ///|

@@ -6,7 +6,11 @@ import {
 }
 
 // Values
+pub fn lane_position(RoadMap, String, Int32, Double) -> LanePosition raise RoadError
+
 pub fn parse_map(Bytes, limits? : Limits) -> RoadMap raise RoadError
+
+pub fn reference_position(RoadMap, String, Double) -> ReferencePosition raise RoadError
 
 // Errors
 #derive(@debug.Debug)
@@ -45,6 +49,20 @@ pub fn ErrorCode::equal(Self, Self) -> Bool
 pub fn ErrorCode::not_equal(Self, Self) -> Bool
 pub fn ErrorCode::to_repr(Self) -> @debug.Repr
 
+#derive(@debug.Debug)
+pub struct LanePosition {
+  road_id : String
+  lane_id : Int32
+  section_index : Int32
+  section_start : Double
+  s : Double
+  center : Point
+  inner : Point
+  outer : Point
+  width : Double
+}
+pub fn LanePosition::to_repr(Self) -> @debug.Repr
+
 pub struct Limits {
   max_bytes : Int32
   max_nodes : Int32
@@ -54,6 +72,23 @@ pub struct Limits {
   max_samples : Int32
 }
 pub fn Limits::new(max_bytes? : Int32, max_nodes? : Int32, max_depth? : Int32, max_string? : Int32, max_roads? : Int32, max_samples? : Int32) -> Self
+
+#derive(@debug.Debug)
+pub struct Point {
+  x : Double
+  y : Double
+}
+pub fn Point::to_repr(Self) -> @debug.Repr
+
+#derive(@debug.Debug)
+pub struct ReferencePosition {
+  road_id : String
+  s : Double
+  segment_start : Double
+  point : Point
+  heading : Double
+}
+pub fn ReferencePosition::to_repr(Self) -> @debug.Repr
 
 #derive(@debug.Debug)
 pub struct RoadMap {
