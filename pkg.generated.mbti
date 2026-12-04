@@ -1,0 +1,69 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "yzy726/moonroadgeom"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn parse_map(Bytes, limits? : Limits) -> RoadMap raise RoadError
+
+// Errors
+#derive(@debug.Debug)
+pub(all) suberror RoadError {
+  Failure(Diagnostic)
+}
+pub fn RoadError::to_repr(Self) -> @debug.Repr
+
+// Types and methods
+#derive(@debug.Debug)
+pub struct Diagnostic {
+  code : ErrorCode
+  message : String
+  line : Int32?
+  column : Int32?
+  road_id : String?
+  lane_id : Int32?
+  s : Double?
+}
+pub fn Diagnostic::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ErrorCode {
+  XmlSyntax
+  MissingField
+  InvalidValue
+  InvalidLayout
+  UnsupportedVersion
+  UnsupportedFeature
+  LimitExceeded
+  RoadNotFound
+  LaneNotFound
+  InvalidStation
+}
+pub fn ErrorCode::equal(Self, Self) -> Bool
+pub fn ErrorCode::not_equal(Self, Self) -> Bool
+pub fn ErrorCode::to_repr(Self) -> @debug.Repr
+
+pub struct Limits {
+  max_bytes : Int32
+  max_nodes : Int32
+  max_depth : Int32
+  max_string : Int32
+  max_roads : Int32
+  max_samples : Int32
+}
+pub fn Limits::new(max_bytes? : Int32, max_nodes? : Int32, max_depth? : Int32, max_string? : Int32, max_roads? : Int32, max_samples? : Int32) -> Self
+
+#derive(@debug.Debug)
+pub struct RoadMap {
+  // private fields
+}
+pub fn RoadMap::revision_minor(Self) -> Int32
+pub fn RoadMap::road_ids(Self) -> Array[String]
+pub fn RoadMap::road_length(Self, String) -> Double?
+pub fn RoadMap::to_repr(Self) -> @debug.Repr
+
+// Type aliases
+
+// Traits
