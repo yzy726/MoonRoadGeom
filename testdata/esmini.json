@@ -1,0 +1,9 @@
+{
+  "version": "2.59.0",
+  "tag": "v2.59.0",
+  "map": "straight_500m.xodr",
+  "opendrive": "1.4",
+  "sha256": "af763016da63ab2f072e8a6d340bd0136b77c34eb9d6ea7b62db728e07430b5b",
+  "source": "https://github.com/esmini/esmini/raw/refs/tags/v2.59.0/resources/xodr/straight_500m.xodr",
+  "release": "https://github.com/esmini/esmini/releases/tag/v2.59.0"
+}

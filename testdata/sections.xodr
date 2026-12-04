@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenDRIVE>
+  <header revMajor="1" revMinor="8"/>
+  <road id="1" length="40" junction="-1">
+    <planView><geometry s="0" x="0" y="0" hdg="0" length="40"><line/></geometry></planView>
+    <lanes>
+      <laneOffset s="0" a="1" b="0.1" c="0" d="0"/>
+      <laneOffset s="20" a="3" b="0" c="0" d="0"/>
+      <laneSection s="0">
+        <left><lane id="1" type="driving"><width sOffset="0" a="2" b="0.1" c="0" d="0"/><width sOffset="10" a="3" b="0.2" c="0" d="0"/></lane><lane id="2" type="driving"><width sOffset="0" a="1" b="0" c="0" d="0"/></lane></left>
+        <center><lane id="0" type="none"/></center>
+        <right><lane id="-1" type="driving"><width sOffset="0" a="4" b="0" c="0" d="0"/></lane></right>
+      </laneSection>
+      <laneSection s="20">
+        <left><lane id="1" type="driving"><width sOffset="0" a="5" b="0" c="0" d="0"/></lane></left>
+        <center><lane id="0" type="none"/></center>
+        <right><lane id="-1" type="driving"><width sOffset="0" a="3" b="0" c="0" d="0"/></lane></right>
+      </laneSection></lanes>
+  </road>
+</OpenDRIVE>

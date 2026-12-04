@@ -1,0 +1,11 @@
+/_build/
+/.mooncakes/
+/.artifacts/
+/goal.md
+/AGENTS.md
+/AI_USAGE.md
+/.agent-workplace/
+/docs/VALIDATION.md
+/docs/INITIAL_ACCEPTANCE.md
+/.venv/
+__pycache__/
