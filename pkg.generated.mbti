@@ -3,14 +3,21 @@ package "yzy726/moonroadgeom"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
 }
 
 // Values
+pub fn export_json(RoadMap, max_step? : Double, limits? : Limits) -> @json.Json raise RoadError
+
+pub fn export_svg(RoadMap, max_step? : Double, limits? : Limits) -> String raise RoadError
+
 pub fn lane_position(RoadMap, String, Int32, Double) -> LanePosition raise RoadError
 
 pub fn parse_map(Bytes, limits? : Limits) -> RoadMap raise RoadError
 
 pub fn reference_position(RoadMap, String, Double) -> ReferencePosition raise RoadError
+
+pub fn sample_lane(RoadMap, String, Int32, max_step? : Double, limits? : Limits) -> Array[LaneSpan] raise RoadError
 
 // Errors
 #derive(@debug.Debug)
@@ -61,7 +68,17 @@ pub struct LanePosition {
   outer : Point
   width : Double
 }
+pub fn LanePosition::to_json(Self) -> @json.Json
 pub fn LanePosition::to_repr(Self) -> @debug.Repr
+pub impl @json.ToJson for LanePosition
+
+pub struct LaneSpan {
+  road_id : String
+  lane_id : Int32
+  section_index : Int32
+  section_start : Double
+  points : Array[LanePosition]
+}
 
 pub struct Limits {
   max_bytes : Int32
@@ -78,7 +95,9 @@ pub struct Point {
   x : Double
   y : Double
 }
+pub fn Point::to_json(Self) -> @json.Json
 pub fn Point::to_repr(Self) -> @debug.Repr
+pub impl @json.ToJson for Point
 
 #derive(@debug.Debug)
 pub struct ReferencePosition {
