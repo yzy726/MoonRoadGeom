@@ -14,5 +14,4 @@ preferred_target = "native"
 
 import {
   "Milky2018/xml@0.6.1",
-  "moonbitlang/x@0.5.7",
 }
