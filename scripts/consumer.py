@@ -11,7 +11,7 @@ from zipfile import ZipFile
 from cli_smoke import ROOT
 
 MODULE = "Ag108/moonroadgeom"
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 TARGETS = ("native", "js")
 PACKAGE = ROOT / "_build/publish" / f"{MODULE.replace('/', '-')}-{VERSION}.zip"
 PUBLIC_MARKDOWN = {"README.md", "README.mbt.md", "docs/SUPPORT.md", "docs/GEOMETRY.md"}

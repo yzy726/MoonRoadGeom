@@ -80,7 +80,7 @@ fn print_export(
 fn run(args : ArrayView[String]) -> Unit raise {
   match args {
     ["--help"] | ["-h"] => println(usage)
-    ["--version"] => println("moonroadgeom 0.1.0")
+    ["--version"] => println("moonroadgeom 0.2.0")
     ["inspect", file] => println(inspect_map(load_map(file)).stringify())
     ["query", file, road_id, lane, station] => {
       let lane_id = int_argument(lane, "lane ID")

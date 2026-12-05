@@ -1,6 +1,6 @@
 # OpenDRIVE 支持范围
 
-| 部分 | MoonRoadGeom 0.1.0 |
+| 部分 | MoonRoadGeom 0.2.0 |
 | --- | --- |
 | XML | UTF-8 XML 1.0，无命名空间的 OpenDRIVE 几何元素。XML 声明可选。 |
 | 版本 | header 的 `revMajor=1`，`revMinor=8` 或 `4`。基于 1.8.1 平面子集，1.4 兼容范围以 esmini 直道的实际元素组合为准。 |

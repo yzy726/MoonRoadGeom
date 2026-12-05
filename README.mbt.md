@@ -2,7 +2,7 @@
 
 MoonBit 平面 OpenDRIVE 车道几何库，附原生 CLI。读取 UTF-8 `.xodr`，按道路 ID、车道 ID 和参考线里程查询车道中心及内外边界，也可导出带分段标识的 SVG 或 JSON。
 
-0.1.0 的模块名为 `Ag108/moonroadgeom`。核心库支持 native 和 JS，文件 CLI 使用 native。支持 OpenDRIVE 1.8 平面子集中的直线、圆弧和分段车道宽度，以及 esmini 的 1.4 直道样例。 [格式支持范围](docs/SUPPORT.md)
+0.2.0 是基于 0.1.0 的许可补正版。模块名为 `Ag108/moonroadgeom`。核心库支持 native 和 JS，文件 CLI 使用 native。支持 OpenDRIVE 1.8 平面子集中的直线、圆弧和分段车道宽度，以及 esmini 的 1.4 直道样例。 [格式支持范围](docs/SUPPORT.md)
 
 ## 环境与运行
 
