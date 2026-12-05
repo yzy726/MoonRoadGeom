@@ -45,8 +45,16 @@ def unpack_release(source):
         required = {
             "README.md", "README.mbt.md", "LICENSE",
             "moon.mod", "moon.pkg", "pkg.generated.mbti",
+            "cmd/moonroadgeom/io.mbt", "cmd/moonroadgeom/io.c",
         }
         assert required <= files
+        assert archive.read("LICENSE") == (ROOT / "LICENSE").read_bytes()
+        for name in ("cmd/moonroadgeom/io.mbt", "cmd/moonroadgeom/io.c"):
+            header = "\n".join(archive.read(name).decode("utf-8").splitlines()[:8])
+            assert "Modified by MoonRoadGeom" in header, name
+            assert "SPDX-License-Identifier: Apache-2.0" in header, name
+            assert "f21e579ca54480f795fb4caf422738b461d956b7" in header, name
+            assert "Changes:" in header, name
         assert {name for name in files if name.endswith(".md")} <= PUBLIC_MARKDOWN
         assert not any(name.startswith((".agents/", ".codex/", ".artifacts/", ".agent-workplace/"))
                        for name in files)

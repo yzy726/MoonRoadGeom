@@ -1,3 +1,10 @@
+// SPDX-License-Identifier: Apache-2.0
+// Modified by MoonRoadGeom from the MoonEdifact native I/O adapter.
+// Upstream: https://github.com/ShiChengxu-creater/MoonEdifact/blob/f21e579ca54480f795fb4caf422738b461d956b7/cmd/nativeio/io.mbt
+// Changes: made the error type and I/O helpers package-private, removed the
+// error type's derives and public trait extensions, spelled Int as Int32,
+// renamed C FFI symbols to moonroadgeom_*, and renamed exit to exit_cli.
+
 ///|
 priv enum FileError {
   IoFailure

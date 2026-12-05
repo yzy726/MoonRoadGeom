@@ -1,4 +1,8 @@
-/* Bounded native file I/O adapted from MoonEdifact (Apache-2.0). */
+/* SPDX-License-Identifier: Apache-2.0
+ * Modified by MoonRoadGeom from the MoonEdifact native I/O adapter.
+ * Upstream: https://github.com/ShiChengxu-creater/MoonEdifact/blob/f21e579ca54480f795fb4caf422738b461d956b7/cmd/nativeio/io.c
+ * Changes: renamed the native FFI symbols from moonedifact_* to moonroadgeom_*.
+ */
 #ifndef _WIN32
 #define _POSIX_C_SOURCE 200809L
 #define _FILE_OFFSET_BITS 64

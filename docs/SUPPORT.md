@@ -12,4 +12,8 @@
 
 解析使用 [Milky2018/xml 0.6.1](https://mooncakes.io/docs/Milky2018/xml@0.6.1)，许可证为 Apache-2.0。输入默认上限为 16 MiB、250000 个元素、64 层、每个名字或值 65536 个 UTF-16 代码单元及 10000 条道路。禁用 DTD 和外部实体。
 
-公开地图和 esmini 二进制由对照脚本从上游获取。仓库只保存来源、版本和 SHA-256。esmini 项目使用 MPL-2.0，地图按其上游来源下载使用。MoonRoadGeom 自建地图和库代码使用本项目许可证，原生文件适配器沿用 Apache-2.0 的 MoonEdifact 实现。 [样例来源与校验值](../testdata/esmini.json) · [esmini 发行版](https://github.com/esmini/esmini/releases/tag/v2.59.0)
+## 上游代码与样本
+
+`cmd/moonroadgeom/io.mbt` 和 `cmd/moonroadgeom/io.c` 改编自采用 Apache-2.0 的 MoonEdifact 原生文件适配器。MoonBit 层收窄了类型与函数的可见性，移除了错误类型的派生与公开扩展，改用显式 `Int32`，并将退出入口改为 `exit_cli`。两层都将 FFI 符号前缀改为 `moonroadgeom_`。各源文件的开头载有修改通知，源码包随附根目录许可全文。 [上游 io.mbt](https://github.com/ShiChengxu-creater/MoonEdifact/blob/f21e579ca54480f795fb4caf422738b461d956b7/cmd/nativeio/io.mbt) [上游 io.c](https://github.com/ShiChengxu-creater/MoonEdifact/blob/f21e579ca54480f795fb4caf422738b461d956b7/cmd/nativeio/io.c) [LICENSE](../LICENSE)
+
+esmini 项目使用 MPL-2.0。对照脚本从固定版本下载原始地图和二进制并核对 SHA-256。仓库与源码包保留来源和校验值，随附的自建地图采用 Apache-2.0。 [样例来源与校验值](../testdata/esmini.json) [esmini 发行版](https://github.com/esmini/esmini/releases/tag/v2.59.0)
